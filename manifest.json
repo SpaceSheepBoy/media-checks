@@ -1,0 +1,60 @@
+{
+  "manifest_version": "0.4",
+  "name": "media-checks",
+  "display_name": "Media Checks",
+  "version": "1.0.0",
+  "description": "Check photo print crops, audio upload size, sync drift, HDR tags and PDF scan order locally.",
+  "author": {
+    "name": "Space Sheep Studio",
+    "url": "https://justcompress.online/tools/"
+  },
+  "homepage": "https://justcompress.online/tools/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SpaceSheepBoy/media-checks"
+  },
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--frozen",
+        "server.py"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "check_print_size",
+      "description": "Predict crop, borders and effective PPI."
+    },
+    {
+      "name": "plan_audio_size",
+      "description": "Select a candidate bitrate from a byte budget."
+    },
+    {
+      "name": "check_audio_sync",
+      "description": "Estimate microphone offset and drift."
+    },
+    {
+      "name": "compare_hdr_tags",
+      "description": "Compare transfer labels and Dolby Vision flags."
+    },
+    {
+      "name": "check_scan_order",
+      "description": "Flag gaps and ambiguous PDF sequence numbers."
+    }
+  ],
+  "keywords": [
+    "photo",
+    "print",
+    "audio",
+    "video",
+    "hdr",
+    "pdf"
+  ]
+}

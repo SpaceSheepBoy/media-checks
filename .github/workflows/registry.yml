@@ -1,0 +1,33 @@
+name: Publish verified bundle to the MCP Registry
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'SpaceSheepBoy/media-checks' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the public release against the source
+        run: |
+          set -euo pipefail
+          python3 tools/bundle.py
+          git diff --exit-code -- server.json
+          url=$(jq -er '.packages[0].identifier' server.json)
+          curl -fsSL --retry 3 "$url" -o "$RUNNER_TEMP/release.mcpb"
+          cmp dist/media-checks.mcpb "$RUNNER_TEMP/release.mcpb"
+      - name: Verify the official publisher
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.36/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo '3d76bc8282264915d92b5a6ca4b9936f30ab4198224934252e1ca7938b10cde4  publisher.tar.gz' | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish

@@ -1,0 +1,9 @@
+[project]
+name = "space-sheep-media-checks"
+version = "1.0.0"
+description = "Local media delivery checks for print, audio, HDR video and scanned documents"
+requires-python = ">=3.11,<3.15"
+dependencies = ["mcp==1.30.0"]
+
+[tool.uv]
+package = false
