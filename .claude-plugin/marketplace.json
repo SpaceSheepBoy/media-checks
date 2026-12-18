@@ -1,0 +1,16 @@
+{
+  "name": "space-sheep-studio",
+  "owner": {
+    "name": "Space Sheep Studio"
+  },
+  "plugins": [
+    {
+      "name": "media-checks",
+      "source": "./",
+      "description": "Twelve local skills for checking photo, audio, video, PNG and PDF deliveries."
+    }
+  ],
+  "metadata": {
+    "description": "Local file checks from Space Sheep Studio for photo, audio, video and PDF workflows."
+  }
+}

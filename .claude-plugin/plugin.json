@@ -1,0 +1,10 @@
+{
+  "name": "media-checks",
+  "description": "Twelve local skills for checking photo, audio, video, PNG and PDF deliveries.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Space Sheep Studio"
+  },
+  "homepage": "https://justcompress.online/tools/",
+  "repository": "https://github.com/SpaceSheepBoy/media-checks"
+}
